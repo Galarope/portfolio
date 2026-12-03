@@ -364,6 +364,12 @@ img {
 .contact {
   text-align: center;
 }
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
 .contact__mail {
   font-size: 1rem;
 }

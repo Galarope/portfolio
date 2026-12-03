@@ -8,9 +8,16 @@ export default function Contact() {
         <p className="section__subtitle">
           Un projet, une question ou une opportunité ? Écris-moi.
         </p>
-        <a href={`mailto:${profile.email}`} className="btn btn--primary contact__mail">
-          {profile.email}
-        </a>
+        <div className="contact__actions">
+          <a href={`mailto:${profile.email}`} className="btn btn--primary contact__mail">
+            {profile.email}
+          </a>
+          {profile.kofi && (
+            <a href={profile.kofi} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+              ☕ Me soutenir sur Ko-fi
+            </a>
+          )}
+        </div>
         <div className="contact__socials">
           {profile.github && (
             <a href={profile.github} target="_blank" rel="noopener noreferrer">
