@@ -1,0 +1,49 @@
+import { KINDS } from '../data/projects.js'
+
+const LABELS = ['Performance', 'Accessibilité', 'Bonnes pratiques', 'SEO']
+const SHORT = ['Perf', 'A11y', 'BP', 'SEO']
+
+/** Scores PageSpeed mobile sous forme de quatre petits anneaux. */
+export function Scores({ scores, detailed = false }) {
+  if (!scores) return null
+  const text = 'PageSpeed mobile : ' + scores.map((s, i) => `${LABELS[i]} ${s}`).join(', ')
+  return (
+    <span className={`scores ${detailed ? 'scores--detailed' : ''}`} title={text}>
+      <span className="sr-only">{text}</span>
+      {!detailed && (
+        <span className="scores__label" aria-hidden="true">
+          PageSpeed
+        </span>
+      )}
+      {scores.map((s, i) => (
+        <span key={i} className="score" aria-hidden="true">
+          <span className={`ring ${s >= 90 ? '' : 'ring--mid'}`} style={{ '--v': s }} />
+          {detailed && (
+            <span className="score__txt">
+              {s}
+              <small>{SHORT[i]}</small>
+            </span>
+          )}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+export function Status({ status }) {
+  return status === 'wip' ? (
+    <span className="status status--wip">
+      <span className="dot dot--wip" aria-hidden="true" /> En développement
+    </span>
+  ) : (
+    <span className="status">
+      <span className="dot dot--live" aria-hidden="true" /> En ligne
+    </span>
+  )
+}
+
+export const kindLabel = (p) => KINDS[p.kind]?.label ?? p.kind
+
+export const pad = (n) => String(n).padStart(2, '0')
+
+export const ext = { target: '_blank', rel: 'noopener noreferrer' }

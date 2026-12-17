@@ -1,37 +1,67 @@
+import { useState } from 'react'
 import { profile } from '../data/profile.js'
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false)
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = `mailto:${profile.email}`
+    }
+  }
+
+  const socials = [
+    ['GitHub', profile.github],
+    ['LinkedIn', profile.linkedin],
+    ['Ko-fi', profile.kofi],
+  ].filter(([, url]) => url)
+
   return (
-    <section id="contact" className="section">
-      <div className="container contact">
-        <h2 className="section__title">Contact</h2>
-        <p className="section__subtitle">
-          Un projet, une question ou une opportunité ? Écris-moi.
+    <section id="contact" className="contact">
+      <div className="wrap">
+        <p className="kicker" data-reveal>
+          <span>03</span> Contact
         </p>
-        <div className="contact__actions">
-          <a href={`mailto:${profile.email}`} className="btn btn--primary contact__mail">
+        <h2 className="contact__title" data-reveal>
+          Un projet, une idée,
+          <br />
+          une <em>partie</em>&nbsp;?
+        </h2>
+
+        <div className="contact__mail" data-reveal>
+          <a href={`mailto:${profile.email}`} className="mail">
             {profile.email}
+            <span aria-hidden="true">↗</span>
           </a>
-          {profile.kofi && (
-            <a href={profile.kofi} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              ☕ Me soutenir sur Ko-fi
-            </a>
-          )}
+          <button className="copy" onClick={copy} aria-live="polite">
+            {copied ? 'Adresse copiée ✓' : 'Copier l’adresse'}
+          </button>
         </div>
-        <div className="contact__socials">
-          {profile.github && (
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">
-              GitHub
+
+        <div className="contact__links" data-reveal>
+          {socials.map(([label, url]) => (
+            <a key={label} href={url} target="_blank" rel="noopener noreferrer">
+              {label} <span aria-hidden="true">↗</span>
             </a>
-          )}
-          {profile.linkedin && (
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          )}
+          ))}
         </div>
+        {profile.kofi && (
+          <p className="contact__note" data-reveal>
+            Les jeux sont gratuits. Si l’un d’eux vous a plu, un café sur Ko-fi aide à en faire
+            d’autres.
+          </p>
+        )}
+
         <footer className="footer">
-          © {new Date().getFullYear()} {profile.name} · {profile.alias}
+          <span>
+            © {new Date().getFullYear()} {profile.name} · {profile.alias}
+          </span>
+          <span>Conçu et développé avec React &amp; Vite</span>
+          <a href="#top">Retour en haut ↑</a>
         </footer>
       </div>
     </section>
