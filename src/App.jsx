@@ -9,9 +9,9 @@ import { useHub, useReveal } from './hooks.jsx'
 
 export default function App() {
   useReveal()
-  const games = useHub()
-  const projects = useMemo(() => withHub(games), [games])
-  const counts = useMemo(() => countKinds(games), [games])
+  const hub = useHub()
+  const projects = useMemo(() => withHub(hub), [hub])
+  const counts = useMemo(() => countKinds(hub.games), [hub])
 
   return (
     <>

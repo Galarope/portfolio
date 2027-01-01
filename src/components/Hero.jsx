@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { profile } from '../data/profile.js'
 import { KINDS } from '../data/projects.js'
-import { emphasize } from '../hooks.jsx'
+import { emphasize, useYear } from '../hooks.jsx'
+import { Shot } from './ProjectBits.jsx'
 
 /**
  * Le nom en très grand : chaque lettre prend du poids quand le curseur s'approche
@@ -75,6 +76,7 @@ function LiveWord({ text }) {
 }
 
 export default function Hero({ projects, counts }) {
+  const year = useYear()
   const featured = projects.find((p) => p.featured) ?? projects[0]
   const summary = Object.entries(KINDS)
     .map(([k, v]) => [counts[k], v])
@@ -83,8 +85,8 @@ export default function Hero({ projects, counts }) {
   return (
     <section id="top" className="hero">
       <div className="wrap">
-        <div className="hero__meta" data-reveal>
-          <span>Portfolio — {new Date().getFullYear()}</span>
+        <div className="hero__meta">
+          <span>Portfolio — {year}</span>
           <span>{profile.role}</span>
           <span>
             {summary.map(([n, k]) => `${n} ${n > 1 ? k.plural : k.label}`.toLowerCase()).join(' · ')}
@@ -96,7 +98,7 @@ export default function Hero({ projects, counts }) {
         </h1>
 
         <div className="hero__bottom">
-          <div className="hero__intro" data-reveal>
+          <div className="hero__intro">
             <p className="hero__name">
               <span className="hero__line" aria-hidden="true" />
               {profile.name}
@@ -113,7 +115,7 @@ export default function Hero({ projects, counts }) {
             </div>
           </div>
 
-          <aside className="hero__side" data-reveal aria-label="Projet à la une">
+          <aside className="hero__side" aria-label="Projet à la une">
             <a
               className="now"
               href={featured.link}
@@ -125,7 +127,7 @@ export default function Hero({ projects, counts }) {
                 <span className="now__star" aria-hidden="true">✦</span> À la une · {featured.genre}
               </span>
               <span className="now__media">
-                <img src={featured.image} alt="" width="1224" height="765" />
+                <Shot src={featured.image} sizes="9.5rem" />
               </span>
               <span className="now__title">
                 {featured.title} <span aria-hidden="true">↗</span>

@@ -14,9 +14,10 @@ import { HUB_URL } from './hub.js'
 //   image       → capture dans /public/images (1224×765 conseillé)
 //   status      → 'live' (en ligne) | 'wip' (en développement)
 //   color       → couleur signature du projet (survol, accents)
-//   scores      → PageSpeed mobile [performance, accessibilité, bonnes pratiques, SEO], ou null
 //   hub         → true pour GalaGamesHub : compte ses jeux et affiche les derniers ajoutés ({jeux} dans la description = leur nombre)
 //   featured    → true pour le projet mis en avant : affiché en haut de page et toujours en premier
+//
+// Les notes PageSpeed viennent toutes seules de DevHub, d'après l'adresse du champ link (voir hub.js).
 const list = [
   {
     title: 'GalaGamesHub',
@@ -31,7 +32,6 @@ const list = [
     status: 'live',
     hub: true,
     color: '#6a3ec2',
-    scores: null,
   },
   {
     title: 'Halte',
@@ -46,7 +46,6 @@ const list = [
     status: 'live',
     featured: true,
     color: '#2f6b5a',
-    scores: [100, 100, 96, 100],
   },
   {
     title: 'HCG',
@@ -60,7 +59,19 @@ const list = [
     image: '/images/hcg.webp',
     status: 'live',
     color: '#5b5bd6',
-    scores: [97, 100, 100, 100],
+  },
+  {
+    title: 'Mots fléchés',
+    kind: 'jeu',
+    genre: 'Jeu de lettres',
+    description:
+      'Des grilles de mots fléchés créées par les joueurs, à remplir librement. Un compte suffit pour composer les siennes et les partager.',
+    stack: ['JavaScript', 'SQLite', 'Cloudflare'],
+    link: 'https://mots-fleches.galarope.workers.dev/',
+    repo: '',
+    image: '/images/mots-fleches.webp',
+    status: 'live',
+    color: '#2c429f',
   },
   {
     title: 'Le Paddock',
@@ -74,7 +85,6 @@ const list = [
     image: '/images/paddock.webp',
     status: 'live',
     color: '#c9a04a',
-    scores: [100, 100, 92, 100],
   },
   {
     title: 'Pokéclopédie',
@@ -88,20 +98,19 @@ const list = [
     image: '/images/pokeclopedie.webp',
     status: 'live',
     color: '#ec5f95',
-    scores: [100, 97, 100, 92],
   },
 ]
 
 // Le projet mis en avant passe toujours en tête, les autres gardent leur ordre.
 const projects = [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
 
-/** Les projets à afficher, avec dans l'entrée du hub le nombre de ses jeux et les derniers ajoutés. */
-export const withHub = (games) =>
-  projects.map((p) =>
-    p.hub
-      ? { ...p, description: p.description.replace('{jeux}', games.length), latest: games.slice(0, 3) }
-      : p,
-  )
+/** Les projets à afficher, avec leurs notes et, dans l'entrée du hub, le nombre de jeux et les derniers ajoutés. */
+export const withHub = ({ games, scores }) =>
+  projects.map((p) => ({
+    ...p,
+    scores: scores[new URL(p.link).href],
+    ...(p.hub && { description: p.description.replace('{jeux}', games.length), latest: games.slice(0, 3) }),
+  }))
 
 /** Nombre de projets par type. Chaque jeu du hub compte, pas le hub lui-même. */
 export const countKinds = (games) => {

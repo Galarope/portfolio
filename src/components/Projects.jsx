@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { KINDS } from '../data/projects.js'
 import { useMedia, useReveal } from '../hooks.jsx'
-import { Latest, Scores, Status, kindLabel, pad, ext } from './ProjectBits.jsx'
+import { Latest, Scores, Shot, Status, kindLabel, pad, ext } from './ProjectBits.jsx'
 
 const ALL = 'tout'
 
 /** Capture flottante qui suit le curseur au survol de la liste. */
 function Preview({ projects, active }) {
   const ref = useRef(null)
+  const [used, setUsed] = useState(false) // rien à télécharger avant le premier survol
+  if (active >= 0 && !used) setUsed(true)
   const state = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0, on: false })
 
   useEffect(() => {
@@ -51,17 +53,10 @@ function Preview({ projects, active }) {
 
   return (
     <div ref={ref} className={`preview ${active >= 0 ? 'preview--on' : ''}`} aria-hidden="true">
-      {projects.map((p, i) => (
-        <img
-          key={p.title}
-          src={p.image}
-          alt=""
-          width="1224"
-          height="765"
-          loading="lazy"
-          className={i === active ? 'is-active' : ''}
-        />
-      ))}
+      {used &&
+        projects.map((p, i) => (
+          <Shot key={p.title} src={p.image} sizes="400px" className={i === active ? 'is-active' : ''} />
+        ))}
     </div>
   )
 }
@@ -120,7 +115,12 @@ function Card({ p, n }) {
   return (
     <li className={`card ${p.featured ? 'card--featured' : ''}`} style={{ '--c': p.color }} data-reveal>
       <div className="card__media">
-        <img src={p.image} alt={`Capture d’écran de ${p.title}`} width="1224" height="765" loading="lazy" />
+        <Shot
+          src={p.image}
+          alt={`Capture d’écran de ${p.title}`}
+          sizes={p.featured ? '(min-width: 1400px) 1320px, 94vw' : '(min-width: 1400px) 640px, (min-width: 721px) 46vw, 92vw'}
+          loading="lazy"
+        />
         <span className="card__badge">
           <Status status={p.status} />
         </span>
@@ -251,7 +251,7 @@ export default function Projects({ projects }) {
             {wide && <Preview projects={projects} active={active} />}
           </>
         ) : (
-          <ol className="cards" key={'g' + filter}>
+          <ol className={`cards ${view ? '' : 'cards--auto'}`} key={'g' + filter}>
             {visible.map(({ p, i }) => (
               <Card key={p.title} p={p} n={i} />
             ))}

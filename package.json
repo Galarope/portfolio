@@ -4,9 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/images.js",
     "dev": "vite",
     "hub": "node scripts/hub.js",
-    "prebuild": "node scripts/hub.js",
+    "prebuild": "node scripts/hub.js && node scripts/images.js",
     "build": "vite build",
     "test": "node --test",
     "preview": "vite preview"
@@ -17,6 +18,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.0",
+    "sharp": "^0.35.6",
     "vite": "^7.0.0"
   }
 }

@@ -1,25 +1,25 @@
 import { useEffect, useState } from 'react'
-import { fetchHub, parseHub } from './data/hub.js'
+import { fetchHub, parseHub, parseScores } from './data/hub.js'
 import savedHub from './data/hub.json'
 
-/** Les jeux du hub : la copie faite au dernier build, puis la liste en ligne dès qu'elle arrive. */
+const readHub = (data) => ({ games: parseHub(data) ?? [], scores: parseScores(data) })
+
+/** Les jeux et les notes du hub : la copie faite au dernier build, puis la liste en ligne dès qu'elle arrive. */
 export function useHub() {
-  const [games, setGames] = useState(() => parseHub(savedHub) ?? [])
+  const [hub, setHub] = useState(() => readHub(savedHub))
   useEffect(() => {
     const stop = new AbortController()
     fetchHub(stop.signal)
-      .then((data) => setGames(parseHub(data)))
+      .then((data) => setHub(readHub({ ...savedHub, ...data })))
       .catch(() => {}) // hub injoignable : la copie reste affichée
     return () => stop.abort()
   }, [])
-  return games
+  return hub
 }
 
 /** Suit une media query (ex: '(hover: hover)'). */
 export function useMedia(query, fallback = false) {
-  const [match, setMatch] = useState(() =>
-    typeof window === 'undefined' ? fallback : window.matchMedia(query).matches,
-  )
+  const [match, setMatch] = useState(fallback) // la page écrite au build ne connaît pas l'écran
   useEffect(() => {
     const mq = window.matchMedia(query)
     const on = () => setMatch(mq.matches)
@@ -61,13 +61,21 @@ export function useClock(timeZone) {
     new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone }).format(
       new Date(),
     )
-  const [time, setTime] = useState(fmt)
+  const [time, setTime] = useState('--:--') // l'heure du build serait fausse
   useEffect(() => {
+    setTime(fmt())
     const id = setInterval(() => setTime(fmt()), 15000)
     return () => clearInterval(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeZone])
   return time
+}
+
+/** L'année en cours. */
+export function useYear() {
+  const [year, setYear] = useState(__BUILD_YEAR__)
+  useEffect(() => setYear(new Date().getFullYear()), [])
+  return year
 }
 
 /** Transforme 'du *texte* mis en valeur' en fragments React avec <em>. */

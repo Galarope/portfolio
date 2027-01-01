@@ -132,5 +132,55 @@
       "genre": "programme",
       "publie": "2026-12-25T19:36:03.8827763Z"
     }
-  ]
+  ],
+  "notes": {
+    "https://cendrelame.galarope.workers.dev/": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "https://dunjeonclicker.netlify.app/": [
+      87,
+      100,
+      100,
+      91
+    ],
+    "https://halte-sante-mentale.fr/": [
+      100,
+      100,
+      96,
+      100
+    ],
+    "https://hcg.galarope.workers.dev/": [
+      97,
+      100,
+      100,
+      100
+    ],
+    "https://lepaddock-signes.fr/": [
+      100,
+      100,
+      92,
+      100
+    ],
+    "https://mots-fleches.galarope.workers.dev/": [
+      99,
+      100,
+      100,
+      91
+    ],
+    "https://pokeclop-die.galarope.workers.dev/": [
+      100,
+      97,
+      100,
+      92
+    ],
+    "https://portfolio.galarope.workers.dev/": [
+      83,
+      100,
+      100,
+      92
+    ]
+  }
 }

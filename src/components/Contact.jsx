@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { profile } from '../data/profile.js'
+import { useYear } from '../hooks.jsx'
 
 export default function Contact() {
+  const year = useYear()
   const [copied, setCopied] = useState(false)
 
   const copy = async () => {
@@ -58,7 +60,7 @@ export default function Contact() {
 
         <footer className="footer">
           <span>
-            © {new Date().getFullYear()} {profile.name} · {profile.alias}
+            © {year} {profile.name} · {profile.alias}
           </span>
           <span>Conçu et développé avec React &amp; Vite</span>
           <a href="#top">Retour en haut ↑</a>

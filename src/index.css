@@ -4,6 +4,32 @@
    Chaque projet apporte sa propre couleur (--c) au survol.
    ========================================================= */
 
+/* Polices servies par le site, réduites aux caractères et aux réglages utilisés (licences dans fonts/LICENCES.txt) */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('./fonts/fraunces.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('./fonts/fraunces-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('./fonts/geist.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./fonts/geist-mono.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+}
+
 :root {
   --paper: #f1ece2;
   --paper-2: #e8e1d3;
@@ -873,6 +899,12 @@ em {
 }
 
 /* galerie */
+/* Sur ordinateur, la galerie écrite au build cède tout de suite la place à la liste : ses images ne sont pas téléchargées. */
+@media (hover: hover) and (pointer: fine) and (min-width: 960px) and (scripting: enabled) {
+  .cards.cards--auto {
+    display: none;
+  }
+}
 .cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1167,6 +1199,24 @@ em {
 }
 
 /* ---------- apparitions au défilement ---------- */
+
+/* Le haut de page glisse sans attendre le JavaScript, et reste lisible dès la première image. */
+.hero__meta,
+.hero__intro,
+.hero__side {
+  animation: settle 0.9s var(--ease) both;
+}
+@keyframes settle {
+  from {
+    transform: translateY(22px);
+  }
+}
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 
 [data-reveal] {
   opacity: 0;

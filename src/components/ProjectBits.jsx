@@ -3,6 +3,14 @@ import { KINDS } from '../data/projects.js'
 const LABELS = ['Performance', 'Accessibilité', 'Bonnes pratiques', 'SEO']
 const SHORT = ['Perf', 'A11y', 'BP', 'SEO']
 
+/** Une capture, dans la taille qui convient à l'écran (voir scripts/images.js). */
+export function Shot({ src, sizes, alt = '', ...props }) {
+  const mini = (w) => `${src.replace('/images/', '/images/mini/').replace('.webp', `-${w}.webp`)} ${w}w`
+  return (
+    <img srcSet={`${mini(400)}, ${mini(800)}, ${src} 1224w`} sizes={sizes} src={src} alt={alt} width="1224" height="765" {...props} />
+  )
+}
+
 /** Scores PageSpeed mobile sous forme de quatre petits anneaux. */
 export function Scores({ scores, detailed = false }) {
   if (!scores) return null
