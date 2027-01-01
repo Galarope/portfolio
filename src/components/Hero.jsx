@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { profile } from '../data/profile.js'
-import { projects, KINDS } from '../data/projects.js'
+import { KINDS } from '../data/projects.js'
 import { emphasize } from '../hooks.jsx'
 
 /**
@@ -74,11 +74,10 @@ function LiveWord({ text }) {
   )
 }
 
-export default function Hero() {
-  const live = projects.filter((p) => p.status === 'live').length
+export default function Hero({ projects, counts }) {
   const featured = projects.find((p) => p.featured) ?? projects[0]
-  const counts = Object.entries(KINDS)
-    .map(([k, v]) => [projects.filter((p) => p.kind === k).length, v])
+  const summary = Object.entries(KINDS)
+    .map(([k, v]) => [counts[k], v])
     .filter(([n]) => n > 0)
 
   return (
@@ -88,7 +87,7 @@ export default function Hero() {
           <span>Portfolio — {new Date().getFullYear()}</span>
           <span>{profile.role}</span>
           <span>
-            {counts.map(([n, k]) => `${n} ${n > 1 ? k.plural : k.label}`.toLowerCase()).join(' · ')}
+            {summary.map(([n, k]) => `${n} ${n > 1 ? k.plural : k.label}`.toLowerCase()).join(' · ')}
           </span>
         </div>
 
@@ -105,7 +104,7 @@ export default function Hero() {
             <p className="hero__lead">{emphasize(profile.intro)}</p>
             <div className="hero__actions">
               <a href="#projets" className="btn btn--ink">
-                Voir les {projects.length} projets
+                Voir les projets
                 <span aria-hidden="true">↓</span>
               </a>
               <a href="#contact" className="btn btn--line">
@@ -134,7 +133,7 @@ export default function Hero() {
               <span className="now__desc">{featured.description}</span>
             </a>
             <p className="hero__stat">
-              <strong>{live}</strong> projets en ligne, jouables et visitables dès maintenant.
+              <strong>{counts.jeu}</strong> jeux gratuits en ligne, à essayer dès maintenant.
             </p>
           </aside>
         </div>

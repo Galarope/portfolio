@@ -1,4 +1,7 @@
+import { HUB_URL } from './hub.js'
+
 // Liste de tes projets : ajoute, retire ou modifie les entrées ici.
+// Les jeux publiés sur GalaGamesHub n'y figurent pas un par un : ils sont réunis dans l'entrée du hub, qui se met à jour seule.
 //
 // Champs :
 //   title       → nom du projet
@@ -12,21 +15,23 @@
 //   status      → 'live' (en ligne) | 'wip' (en développement)
 //   color       → couleur signature du projet (survol, accents)
 //   scores      → PageSpeed mobile [performance, accessibilité, bonnes pratiques, SEO], ou null
+//   hub         → true pour GalaGamesHub : compte ses jeux et affiche les derniers ajoutés ({jeux} dans la description = leur nombre)
 //   featured    → true pour le projet mis en avant : affiché en haut de page et toujours en premier
 const list = [
   {
-    title: 'Cendrelame',
+    title: 'GalaGamesHub',
     kind: 'jeu',
-    genre: 'Roguelike',
+    genre: 'Hub de jeux',
     description:
-      "Un Hades-like dans un univers médiéval fantastique. Défi du jour, mode survie, entraînement et progression à l'Autel des Cendres. Difficulté assez élevée !",
-    stack: ['TypeScript', 'React', 'Cloudflare'],
-    link: 'https://cendrelame.galarope.workers.dev/',
-    repo: 'https://github.com/Galarope/CENDRELAME',
-    image: '/images/cendrelame.webp',
+      'Tous mes jeux réunis au même endroit : {jeux} titres gratuits, de l’action au puzzle, à lancer dans le navigateur ou à télécharger pour Windows.',
+    stack: ['TypeScript', 'JavaScript', 'Three.js', 'Babylon.js', 'Godot', 'C#'],
+    link: HUB_URL,
+    repo: '',
+    image: '/images/galagameshub.webp',
     status: 'live',
-    color: '#e2642c',
-    scores: [100, 100, 100, 100],
+    hub: true,
+    color: '#6a3ec2',
+    scores: null,
   },
   {
     title: 'Halte',
@@ -34,28 +39,14 @@ const list = [
     genre: 'Santé mentale',
     description:
       "Un site de référence pour comprendre notre santé mentale : ressources sourcées, parcours guidés, témoignages et un journal d'humeur privé.",
-    stack: [],
+    stack: ['TypeScript', 'Next.js', 'PostgreSQL'],
     link: 'https://halte-sante-mentale.fr/',
     repo: '',
     image: '/images/halte.webp',
     status: 'live',
     featured: true,
     color: '#2f6b5a',
-    scores: [100, 100, 100, 100],
-  },
-  {
-    title: 'Dead Block',
-    kind: 'jeu',
-    genre: 'FPS coop',
-    description:
-      'Un FPS de survie face aux zombies, à jouer en coopération directement dans le navigateur. En cours de développement.',
-    stack: ['JavaScript', 'three.js', 'Babylon.js'],
-    link: 'https://deadblock.galarope.workers.dev/',
-    repo: 'https://github.com/Galarope/DeadBlock',
-    image: '/images/deadblock.webp',
-    status: 'wip',
-    color: '#ff3b3b',
-    scores: null,
+    scores: [100, 100, 96, 100],
   },
   {
     title: 'HCG',
@@ -63,13 +54,13 @@ const list = [
     genre: 'Cartes à collectionner',
     description:
       'Un jeu de cartes à collectionner où chaque set possède sa propre thématique. Un booster gratuit chaque jour, un classement et des échanges entre joueurs.',
-    stack: ['React', 'MongoDB', 'Cloudflare'],
+    stack: ['React', 'Node.js', 'MongoDB', 'Cloudflare'],
     link: 'https://hcg.galarope.workers.dev/',
     repo: '',
     image: '/images/hcg.webp',
     status: 'live',
     color: '#5b5bd6',
-    scores: [100, 100, 100, 100],
+    scores: [97, 100, 100, 100],
   },
   {
     title: 'Le Paddock',
@@ -77,7 +68,7 @@ const list = [
     genre: 'Site vitrine',
     description:
       'Le site du restaurant pizzeria Le Paddock à Signes : la carte, l’équipe, les événements et la réservation en ligne, en français et en anglais.',
-    stack: ['Vercel'],
+    stack: ['JavaScript', 'Preact', 'Vercel'],
     link: 'https://lepaddock-signes.fr/',
     repo: '',
     image: '/images/paddock.webp',
@@ -99,24 +90,25 @@ const list = [
     color: '#ec5f95',
     scores: [100, 97, 100, 92],
   },
-  {
-    title: 'Donjon Clicker',
-    kind: 'jeu',
-    genre: 'Clicker',
-    description:
-      'Un jeu clicker en pixel art dans une ambiance médiévale fantastique : une guilde de héros à recruter, des expéditions, un bestiaire et du prestige.',
-    stack: ['JavaScript', 'React', 'Netlify'],
-    link: 'https://dunjeonclicker.netlify.app/',
-    repo: 'https://github.com/Galarope/DungeonClicker',
-    image: '/images/dunjeon.webp',
-    status: 'live',
-    color: '#e8b53c',
-    scores: [86, 100, 100, 91],
-  },
 ]
 
 // Le projet mis en avant passe toujours en tête, les autres gardent leur ordre.
-export const projects = [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+const projects = [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+
+/** Les projets à afficher, avec dans l'entrée du hub le nombre de ses jeux et les derniers ajoutés. */
+export const withHub = (games) =>
+  projects.map((p) =>
+    p.hub
+      ? { ...p, description: p.description.replace('{jeux}', games.length), latest: games.slice(0, 3) }
+      : p,
+  )
+
+/** Nombre de projets par type. Chaque jeu du hub compte, pas le hub lui-même. */
+export const countKinds = (games) => {
+  const counts = { jeu: games.length, site: 0, outil: 0 }
+  for (const p of projects) if (!p.hub) counts[p.kind]++
+  return counts
+}
 
 export const KINDS = {
   jeu: { label: 'Jeu', plural: 'Jeux' },

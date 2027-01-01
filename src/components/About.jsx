@@ -1,17 +1,14 @@
 import { profile } from '../data/profile.js'
-import { projects } from '../data/projects.js'
 
-export default function About() {
-  const games = projects.filter((p) => p.kind === 'jeu').length
-  const live = projects.filter((p) => p.status === 'live').length
+export default function About({ projects, counts }) {
   const perfect = projects.filter((p) => p.scores?.[0] === 100).length
   const stack = [...new Set(projects.flatMap((p) => p.stack))].sort((a, b) =>
     a.localeCompare(b, 'fr', { sensitivity: 'base' }),
   )
 
   const facts = [
-    [games, 'jeux jouables directement dans le navigateur'],
-    [live, 'projets en ligne, du roguelike au site vitrine'],
+    [counts.jeu, 'jeux gratuits, à lancer dans le navigateur ou à télécharger'],
+    [counts.site + counts.outil, 'sites et outils en ligne, de l’encyclopédie au site vitrine'],
     [perfect, 'projets notés 100 en performance mobile sur PageSpeed'],
   ]
 

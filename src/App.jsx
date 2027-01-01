@@ -3,10 +3,15 @@ import Hero from './components/Hero.jsx'
 import Projects from './components/Projects.jsx'
 import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
-import { useReveal } from './hooks.jsx'
+import { useMemo } from 'react'
+import { withHub, countKinds } from './data/projects.js'
+import { useHub, useReveal } from './hooks.jsx'
 
 export default function App() {
   useReveal()
+  const games = useHub()
+  const projects = useMemo(() => withHub(games), [games])
+  const counts = useMemo(() => countKinds(games), [games])
 
   return (
     <>
@@ -15,9 +20,9 @@ export default function App() {
       </a>
       <Header />
       <main>
-        <Hero />
-        <Projects />
-        <About />
+        <Hero projects={projects} counts={counts} />
+        <Projects projects={projects} />
+        <About projects={projects} counts={counts} />
         <Contact />
       </main>
     </>

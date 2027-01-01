@@ -1,4 +1,19 @@
 import { useEffect, useState } from 'react'
+import { fetchHub, parseHub } from './data/hub.js'
+import savedHub from './data/hub.json'
+
+/** Les jeux du hub : la copie faite au dernier build, puis la liste en ligne dès qu'elle arrive. */
+export function useHub() {
+  const [games, setGames] = useState(() => parseHub(savedHub) ?? [])
+  useEffect(() => {
+    const stop = new AbortController()
+    fetchHub(stop.signal)
+      .then((data) => setGames(parseHub(data)))
+      .catch(() => {}) // hub injoignable : la copie reste affichée
+    return () => stop.abort()
+  }, [])
+  return games
+}
 
 /** Suit une media query (ex: '(hover: hover)'). */
 export function useMedia(query, fallback = false) {

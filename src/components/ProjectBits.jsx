@@ -42,6 +42,21 @@ export function Status({ status }) {
   )
 }
 
+/** Les derniers jeux du hub, chacun avec son lien. */
+export function Latest({ games, ...props }) {
+  if (!games?.length) return null
+  return (
+    <p className="latest" {...props}>
+      <span>Derniers ajouts</span>
+      {games.map((g) => (
+        <a key={g.link} href={g.link} {...ext}>
+          {g.title}
+        </a>
+      ))}
+    </p>
+  )
+}
+
 export const kindLabel = (p) => KINDS[p.kind]?.label ?? p.kind
 
 export const pad = (n) => String(n).padStart(2, '0')

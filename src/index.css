@@ -321,6 +321,39 @@ em {
   z-index: 1;
 }
 
+/* derniers jeux du hub, cliquables par-dessus le lien de la ligne */
+.latest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.1rem;
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  padding-block: 0.5rem;
+  margin-block: 0.4rem -0.5rem;
+  font-size: 0.9rem;
+}
+.latest span {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.latest a {
+  padding-block: 0.15rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
+}
+.latest a:hover {
+  color: var(--c);
+  text-decoration-color: currentColor;
+}
+
 /* ---------- en-tête ---------- */
 
 .header {

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { projects, KINDS } from '../data/projects.js'
+import { KINDS } from '../data/projects.js'
 import { useMedia, useReveal } from '../hooks.jsx'
-import { Scores, Status, kindLabel, pad, ext } from './ProjectBits.jsx'
+import { Latest, Scores, Status, kindLabel, pad, ext } from './ProjectBits.jsx'
 
 const ALL = 'tout'
 
 /** Capture flottante qui suit le curseur au survol de la liste. */
-function Preview({ active }) {
+function Preview({ projects, active }) {
   const ref = useRef(null)
   const state = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0, on: false })
 
@@ -90,6 +90,8 @@ function Row({ p, n, onHover }) {
           </a>
         </h3>
         <p className="row__desc">{p.description}</p>
+        {/* la capture flottante cacherait ces liens */}
+        <Latest games={p.latest} onPointerEnter={() => onHover(-1)} onPointerLeave={() => onHover(n)} />
       </div>
       <p className="row__kind">
         {kindLabel(p)}
@@ -142,6 +144,7 @@ function Card({ p, n }) {
           </span>
         </h3>
         <p className="card__desc">{p.description}</p>
+        <Latest games={p.latest} />
         <div className="card__foot">
           {p.stack.length > 0 && (
             <ul className="tags">
@@ -162,7 +165,7 @@ function Card({ p, n }) {
   )
 }
 
-export default function Projects() {
+export default function Projects({ projects }) {
   const wide = useMedia('(hover: hover) and (pointer: fine) and (min-width: 960px)')
   const [filter, setFilter] = useState(ALL)
   const [view, setView] = useState(null) // null = automatique selon l'écran
@@ -176,7 +179,7 @@ export default function Projects() {
         .map(([k, v]) => [k, v.plural, projects.filter((p) => p.kind === k).length])
         .filter(([, , n]) => n > 0),
     ],
-    [],
+    [projects],
   )
 
   const visible = projects
@@ -245,7 +248,7 @@ export default function Projects() {
                 <Row key={p.title} p={p} n={i} onHover={setActive} />
               ))}
             </ol>
-            {wide && <Preview active={active} />}
+            {wide && <Preview projects={projects} active={active} />}
           </>
         ) : (
           <ol className="cards" key={'g' + filter}>
